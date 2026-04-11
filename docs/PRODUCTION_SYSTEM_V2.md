@@ -191,6 +191,55 @@ V2.0은 **1개 영상 내에서 3종 톤을 의도적으로 섞는다:**
 ❌ 설교조 / 자기계발 톤
 ❌ "여러분" 과다 사용
 
+### 4.7 독립 씬 원칙 (T2V/TTS 프롬프트 절대 규칙)
+
+⚠ **T2V와 TTS는 각 씬을 완전히 독립적으로 생성한다. AI는 이전 씬도, 다음 씬도, 어떤 씬도 참조할 수 없다.**
+
+이 원칙 때문에 **"참조 표현"은 전부 무의미한 지시문**이 된다. AI 입장에서 참조할 대상이 없기 때문이다.
+
+#### 프롬프트 내 절대 금지어 (영어·한국어 공통)
+
+| 금지어 | 이유 |
+|---|---|
+| `same`, `same as`, `the same` | 참조 대상 없음 |
+| `same voice`, `same narrator`, `same speaker` | 이전 씬 모름 |
+| `throughout`, `across all scenes`, `consistent with` | 범위 지시 불가능 |
+| `as above`, `as before`, `as previous` | 위·앞 정보 없음 |
+| `like scene X`, `refer to scene X` | 씬 참조 불가 |
+| `keep the same character`, `maintain continuity` | 유지할 기준점 없음 |
+| `동일`, `위와 같이`, `앞 씬처럼`, `유지` | 한글 동일 규칙 |
+
+⚠ **예외:** 영어 관용 표현 `at the same time`(동시에)은 의미상 참조가 아니므로 허용. 단 가능한 `simultaneously`로 대체 권장.
+
+#### 올바른 대안: FULL TEXT 독립 서술
+
+씬마다 동일한 결과를 원한다면 **모든 씬 프롬프트에 동일한 서술 블록을 문자 그대로 복붙**한다. 참조하지 말고 서술하라.
+
+**잘못된 예 (금지):**
+```
+Voice: Same male narrator as previous scenes, consistent tone throughout.
+```
+
+**올바른 예 (필수):**
+```
+Voice: Korean male voice, late 30s age, deep baritone register,
+professional Korean documentary narrator character,
+cold authoritative trustworthy base tone,
+crystal clear native Korean pronunciation,
+no foreign accent, no mumbling or slurring.
+```
+
+→ 이 블록을 **씬 1에도, 씬 11에도, 글자 하나 다르지 않게 매번 전부 복붙**. 참조가 아니라 서술의 반복으로 동일성 확보.
+
+#### 적용 범위
+
+이 원칙은 아래 **모든 프롬프트 블록**에 적용:
+- Visual Prompt
+- Background Prompt
+- Camera & Style
+- Voice Instructions
+- 썸네일 프롬프트
+
 ---
 
 ## SECTION 5 — 후킹 강화 시스템 (신규)
@@ -356,44 +405,86 @@ dark psychological documentary mood,
 [Voice Instructions — 고정 블록]
 ```
 
-### 8.3 Voice Instructions 톤 로테이션 (신규)
+### 8.3 Voice Instructions 톤 로테이션 (독립 씬 원칙 적용)
 
-V1.0은 "차갑고 권위적" 1종만 허용. V2.0은 **씬 톤에 따라 3종 선택**:
+V1.0은 "차갑고 권위적" 1종만 허용. V2.0은 **씬 톤에 따라 3종 선택**.
+
+⚠ **핵심 원칙 (Section 4.7 재강조):**
+- AI TTS는 매 씬을 독립 생성한다 → 이전 씬을 모른다
+- 따라서 **화자 프로필을 매 씬 FULL TEXT로 전부 서술**해야 한다
+- `same`, `throughout`, `consistent` 같은 참조 표현 **절대 사용 금지**
+- 아래 3종 템플릿은 **모든 줄이 독립 서술**로 구성되어 있음 — 한 글자도 빼지 말고 전부 복붙할 것
+
+#### 씨앗 (전 씬 공통 프로필 서술) — 아래 9줄은 매 씬 복붙
+```
+Korean male voice,
+Late 30s to early 40s age,
+Deep baritone register,
+Professional Korean documentary narrator character,
+Crystal clear native Korean enunciation,
+Natural Korean intonation and rhythm,
+No foreign accent whatsoever,
+No mumbling or slurring,
+Measured and intelligent delivery,
+```
+
+이 씨앗 블록은 **3종 톤 템플릿 전부에 그대로 포함**된다. 씬마다 달라지는 것은 **마지막 2~3줄의 감정 딜리버리 지시**뿐이다.
 
 #### V2.3a — 차가운 다큐 톤 (사실/연구 구간)
 ```
 Voice instructions:
-Must use only natural Korean language,
-Native Korean pronunciation only,
-Crystal clear enunciation,
-Cold, authoritative, trustworthy tone,
-Measured pacing with intellectual gravitas,
-No mumbling or slurring.
+Korean male voice,
+Late 30s to early 40s age,
+Deep baritone register,
+Professional Korean documentary narrator character,
+Crystal clear native Korean enunciation,
+Natural Korean intonation and rhythm,
+No foreign accent whatsoever,
+No mumbling or slurring,
+Measured and intelligent delivery,
+Cold authoritative trustworthy delivery,
+Paced with intellectual gravitas,
+Stating a fact with controlled restraint.
 ```
 
 #### V2.3b — 따뜻한 공감 톤 (감정 연결 구간)
 ```
 Voice instructions:
-Must use only natural Korean language,
-Native Korean pronunciation only,
-Crystal clear enunciation,
-Warm, empathetic, gentle tone,
+Korean male voice,
+Late 30s to early 40s age,
+Deep baritone register,
+Professional Korean documentary narrator character,
+Crystal clear native Korean enunciation,
+Natural Korean intonation and rhythm,
+No foreign accent whatsoever,
+No mumbling or slurring,
+Measured and intelligent delivery,
+Warm empathetic gentle delivery,
 Slightly softer pacing with human intimacy,
-Like a trusted friend speaking close,
-No mumbling or slurring.
+Speaking close as a trusted friend.
 ```
 
 #### V2.3c — 직격/도발 톤 (반전/펀치 구간)
 ```
 Voice instructions:
-Must use only natural Korean language,
-Native Korean pronunciation only,
-Crystal clear enunciation,
-Direct, sharp, confrontational yet thoughtful tone,
-Slightly faster pacing with emphasis on key words,
-Like a TED speaker challenging the audience,
-No mumbling or slurring.
+Korean male voice,
+Late 30s to early 40s age,
+Deep baritone register,
+Professional Korean documentary narrator character,
+Crystal clear native Korean enunciation,
+Natural Korean intonation and rhythm,
+No foreign accent whatsoever,
+No mumbling or slurring,
+Measured and intelligent delivery,
+Direct sharp emphatic delivery,
+Slightly faster pacing with strong key-word emphasis,
+Delivering a TED-style challenge to the listener.
 ```
+
+#### 공통 9줄이 고정인 이유
+3종 템플릿 모두 **앞의 9줄(화자 프로필 서술)이 글자 단위로 동일**하다. 이게 "참조 없이 같은 화자"를 만드는 유일한 방법이다.
+
+만약 TTS가 씬마다 성별·나이·음역이 바뀐다면 → 9줄 프로필 서술을 **어느 씬에서 누락했는지 확인**할 것. 누락된 씬이 원인이다.
 
 → 1영상 내 3종 톤이 **전부** 사용되어야 함.
 
@@ -542,6 +633,82 @@ V1.0 Section 11과 동일.
 
 ---
 
+## SECTION 15 — TTS 제작 가이드 (신규)
+
+### 15.1 배경: 왜 이 섹션이 필요한가
+
+초기 V2.0 운영 중 발견된 문제:
+- 씬마다 Voice Instructions가 독립 생성됨에도 불구하고 "같은 내레이터" 고정 앵커가 누락 → TTS가 씬마다 성별·나이·음색을 다르게 생성
+- 이를 해결하려고 `same narrator throughout` 같은 참조 표현을 쓰면 **Section 4.7 원칙 위반** → 참조할 대상 없음 → 효과 없음
+
+→ 해결은 단 하나: **매 씬에 화자 프로필 9줄을 FULL 복붙**.
+
+### 15.2 브랜드 보이스 정의 (심리학의숲 전용)
+
+| 항목 | 사양 |
+|---|---|
+| 성별 | 남성 |
+| 연령 | 30대 후반 ~ 40대 초 |
+| 음역 | 중저음 (baritone) |
+| 베이스 캐릭터 | 한국 다큐멘터리 내레이터 |
+| 발음 | 네이티브 한국어, 외국 억양 금지 |
+| 기본 딜리버리 | 차분, 권위, 지적 여운 |
+| 레퍼런스 | KBS 다큐3일 내레이션, 그것이 알고싶다, Netflix 다크 다큐 |
+
+**선택 이유:**
+- 벤치마크 200만~240만 조회수 영상 대부분 남성 내레이터
+- 다크 심리학·철학 브랜드에 권위감 부여
+- "차가운 → 따뜻한 → 직격" 3종 감정 변주가 남성 중저음에서 가장 자연스러움
+- 여성 고음은 따뜻함은 강하나 "차가운 권위" 전달이 약함
+
+### 15.3 TTS 엔진별 권장 사항
+
+| 엔진 | 한국어 품질 | 감정 변주 | 독립 씬 안정성 | 권장도 |
+|---|---|---|---|---|
+| **ElevenLabs** (Korean male clone) | ★★★★★ | ★★★★★ | ★★★★ | 1순위 (유료) |
+| **Typecast** (다큐 중년 남성) | ★★★★★ | ★★★★ | ★★★★★ | 2순위 (한국 특화) |
+| **Google AI Studio (Gemini TTS)** | ★★★ | ★★★ | ★★★ | 3순위 (Charon/Fenrir 권장) |
+| **Naver Clova Dubbing** | ★★★★ | ★★ | ★★★★★ | 4순위 (감정 변주 약함) |
+| **Google Cloud TTS** (ko-KR-Neural2-C) | ★★★★ | ★★ | ★★★★★ | 5순위 (무난) |
+
+### 15.4 제작 워크플로우
+
+#### A안: 전체 한 번에 생성 (선호)
+1. 11개 씬 대본을 한 파일에 순서대로 정리
+2. 각 씬 블록에 **Section 8.3의 12줄 Voice Instructions를 전부 복붙** (톤에 맞게 3종 중 1개 선택)
+3. TTS 엔진이 지원하면 한 번에 생성 → 자연스러운 연결 확보
+4. 씬별로 분리하여 비디오와 싱크
+
+#### B안: 씬별 개별 생성
+1. 각 씬을 독립 프롬프트로 TTS에 투입
+2. **매 씬 12줄 Voice Instructions 필수 복붙** (누락 = 목소리 튐)
+3. 생성 후 모든 씬 연속 재생 → 목소리 일관성 검증
+4. 튀는 씬 발견 시 **해당 씬의 Voice Instructions 누락 확인** 후 재생성
+
+### 15.5 품질 검증 체크리스트 (음성 생성 후)
+
+- [ ] 씬 1부터 씬 N까지 동일한 화자로 들리는가?
+- [ ] 성별이 씬 중간에 바뀌지 않는가?
+- [ ] 연령대가 씬 중간에 바뀌지 않는가?
+- [ ] 차가운·따뜻한·직격 3종 감정이 모두 식별되는가?
+- [ ] 외국 억양이 섞이지 않는가?
+- [ ] 발음이 또렷한가?
+- [ ] 씬과 씬 사이 자연스러운가?
+
+→ **하나라도 실패 → 해당 씬 재생성 (Voice Instructions 누락 의심)**
+
+### 15.6 응급 처방 (자주 나오는 문제)
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| 씬마다 목소리가 다름 | 프로필 9줄 누락 | 12줄 FULL 복붙 재생성 |
+| 여성 목소리 튀어나옴 | `Korean male voice` 누락 | 첫 줄 반드시 포함 |
+| 외국 억양 | `No foreign accent` 누락 | 해당 줄 반드시 포함 |
+| 톤이 단조로움 | 딜리버리 마지막 3줄 미작성 | 3종 중 맞는 톤 끝 3줄 추가 |
+| 속도가 너무 빠름 | `Measured` 누락 | `Measured and intelligent delivery` 포함 |
+
+---
+
 ## 핵심 한 줄 정리
 
 > **"V1.0은 좋은 영상 만들기 설계도였다. V2.0은 살아남는 영상 만들기 설계도다."**
@@ -552,6 +719,10 @@ V1.0 Section 11과 동일.
 
 **END OF DOCUMENT**
 심리학의숲 Production System V2.0 — 2026.04
+
+**Revision Log:**
+- v2.0.0 (2026.04.11) — 초판 작성
+- v2.0.1 (2026.04.11) — Section 4.7 (독립 씬 원칙) 신규 / Section 8.3 Voice Instructions 템플릿을 FULL 앵커 방식으로 전면 재작성 / Section 15 (TTS 제작 가이드) 신설. 참조 표현(`same`, `throughout`, `consistent`) 절대 금지 명시.
 
 
 
